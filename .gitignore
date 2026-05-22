@@ -4,6 +4,12 @@ corpus.py
 # internal AI tool file — not relevant to the project
 CLAUDE.md
 
+# user's own documents — large files don't belong in git
+# sample docs (docs/ai_and_llms.txt, docs/investing_and_markets.txt) are tracked
+docs/*.pdf
+docs/my_*
+docs/private_*
+
 # Python
 __pycache__/
 *.pyc
