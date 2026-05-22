@@ -1,0 +1,31 @@
+Artificial Intelligence and Large Language Models — Overview
+
+Artificial intelligence (AI) refers to the simulation of human intelligence in machines that are programmed to think and learn. Modern AI systems are built on machine learning, where models are trained on large datasets rather than explicitly programmed with rules. The field has evolved rapidly from symbolic reasoning systems in the 1950s to today's neural network-based approaches.
+
+Large language models (LLMs) are a class of AI models trained on vast amounts of text data to understand and generate human language. They are based on the transformer architecture, which was introduced in the 2017 paper "Attention Is All You Need" by Vaswani et al. Models like GPT-4, Claude, and Gemini are examples of LLMs that have demonstrated remarkable capabilities in reasoning, writing, and problem solving.
+
+The transformer architecture relies on a mechanism called self-attention, which allows the model to weigh the relevance of different words in a sentence relative to each other. Unlike older recurrent neural networks that processed text sequentially, transformers process entire sequences in parallel, making training significantly faster and enabling much larger models to be built.
+
+Training an LLM requires enormous computational resources. GPT-3, for example, was trained on approximately 45 terabytes of text data using thousands of GPUs over several weeks. The training process involves predicting the next word in a sequence — a task called next-token prediction — which forces the model to develop rich internal representations of language, grammar, facts, and reasoning patterns.
+
+Retrieval-Augmented Generation (RAG) is a technique that improves LLM responses by grounding them in external documents. Instead of relying solely on knowledge baked into the model's weights during training, RAG systems retrieve relevant text chunks from a knowledge base and pass them as context to the LLM. This reduces hallucination, allows the model to access up-to-date information, and enables domain-specific question answering over private documents.
+
+Prompt engineering is the practice of carefully crafting the input given to an LLM to guide its output. Effective prompts often include clear instructions, relevant context, examples of the desired format, and constraints on the response. Techniques like chain-of-thought prompting, where the model is asked to reason step by step, have been shown to significantly improve performance on complex reasoning tasks.
+
+Hallucination is one of the key challenges with LLMs. It refers to the model confidently generating information that is factually incorrect or made up. This happens because the model generates the most statistically likely next token rather than looking up verified facts. RAG systems, fine-tuning on domain-specific data, and output verification pipelines are common strategies to reduce hallucination.
+
+Fine-tuning is the process of taking a pre-trained LLM and continuing to train it on a smaller, domain-specific dataset. This adapts the model's behavior and knowledge to a particular use case without training from scratch. Techniques like LoRA (Low-Rank Adaptation) and RLHF (Reinforcement Learning from Human Feedback) have made fine-tuning more efficient and aligned with human preferences.
+
+Vector databases are commonly used in production RAG systems to store and retrieve document embeddings. An embedding is a numerical representation of text in a high-dimensional vector space, where semantically similar texts are positioned closer together. When a query arrives, its embedding is computed and compared against stored document embeddings using cosine similarity to find the most relevant chunks.
+
+The context window of an LLM determines how much text it can process at once. Early models like GPT-2 had context windows of around 1,024 tokens. Modern models like Claude 3 and GPT-4 Turbo support context windows of 128,000 tokens or more, enabling them to process entire books or large codebases in a single call. Longer context windows reduce the need for chunking and retrieval in some use cases.
+
+Agents are LLM-based systems that can take actions — browsing the web, writing and running code, calling APIs, reading files — in addition to generating text. An agent uses the LLM as a reasoning engine that decides which tools to call, interprets results, and iterates until it completes a goal. Frameworks like LangChain, AutoGPT, and the Anthropic Agent SDK provide infrastructure for building agents.
+
+Tokenization is the process of breaking raw text into smaller units called tokens before feeding it to an LLM. Tokens are not exactly words — they can be subwords, punctuation, or characters depending on the tokenizer. GPT models use Byte Pair Encoding (BPE), which merges the most frequent character pairs iteratively. A rough rule of thumb is that one token equals approximately 0.75 words in English text.
+
+The temperature parameter controls the randomness of an LLM's output. At temperature 0, the model always picks the most probable next token, producing deterministic and conservative responses. Higher temperatures introduce randomness, making responses more creative but also less accurate. For factual Q&A, lower temperatures are preferred; for creative writing, higher temperatures produce more varied output.
+
+Multimodal models can process inputs beyond text — including images, audio, and video. GPT-4V, Gemini Ultra, and Claude 3 are examples of multimodal LLMs. These models use separate encoders for each modality and then fuse representations before the language generation step. Multimodal capabilities open up applications in medical imaging, document understanding, and visual question answering.
+
+Responsible AI development involves addressing issues of bias, fairness, transparency, and safety. LLMs trained on internet data can absorb and amplify biases present in that data. Techniques like red-teaming (intentionally trying to make a model produce harmful outputs), constitutional AI (training models to follow principles), and output filtering are used to mitigate these risks before deployment.
